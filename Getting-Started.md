@@ -1,6 +1,4 @@
-# Getting Started
-
-## Installing the NuGet Package
+# Installing the NuGet Package
 
 Package Manager Console:
 `Install-Package DotNetNinja.AutoBoundConfiguration`
@@ -8,7 +6,7 @@ Package Manager Console:
 .NET CLI
 `dotnet add package DotNetNinja.AutoBoundConfiguration`
 
-## Startup Code
+# Startup Code
 To get the library plumbed into your application you'll need to add a line into your Starup.cs file's ConfigureServices(...) method. You'll need to use the AddAutoBoundConfigurations(...) extension method of the services instance to do this.
 ex.
 
@@ -65,7 +63,7 @@ Unless you have a huge assembly to load from and/or you really need to keep star
 
 > You can see an example of this in the [Sample Application's Startup.cs file](https://github.com/DotNet-Ninja/DotNetNinja.AutoBoundConfiguration/blob/master/src/SampleApplication/Startup.cs).
 
-## Creating Your Configuration Settings Classes
+# Creating Your Configuration Settings Classes
 
 Now that the plumbing code is done you can start creating classes and binding them to your configuration.  Here is an example class:
 
