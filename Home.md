@@ -13,11 +13,11 @@ To get the library plumbed into your application you'll need to add a line into 
 ex.
 
 ```csharp
-        public void ConfigureServices(IServiceCollection services)
-        {
-            services.AddAutoBoundConfigurations(Configuration).FromAssembly(typeof(Program).Assembly);
-            services.AddControllersWithViews();
-        }
+    public void ConfigureServices(IServiceCollection services)
+    {
+        services.AddAutoBoundConfigurations(Configuration).FromAssembly(typeof(Program).Assembly);
+        services.AddControllersWithViews();
+    }
 ```
 
 * AddAutoBoundConfigurations(Configuration) => Creates an builder object from your configuration source.
@@ -27,38 +27,38 @@ ex.
     * Create an IEnumerable<Assembly> containing all of the assemblies and use the FromAssemblies(...) method instead (example below)
 
 ```csharp
-        public void ConfigureServices(IServiceCollection services)
-        {
-            services.AddAutoBoundConfigurations(Configuration)
-                    .FromAssembly(typeof(Program).Assembly) 
-                    .FromAssembly(typeof(TypeFromAssembly2).Assembly); 
-            services.AddControllersWithViews();
-        }
+    public void ConfigureServices(IServiceCollection services)
+    {
+        services.AddAutoBoundConfigurations(Configuration)
+                .FromAssembly(typeof(Program).Assembly) 
+                .FromAssembly(typeof(TypeFromAssembly2).Assembly); 
+        services.AddControllersWithViews();
+    }
 ```
 OR
 ```csharp
-        public void ConfigureServices(IServiceCollection services)
+    public void ConfigureServices(IServiceCollection services)
+    {
+        var assemblies = new []
         {
-            var assemblies = new []
-            {
-                typeof(Program).Assembly,
-                typeof(TypeFromAssembly2).Assembly         
-            };
-            services.AddAutoBoundConfigurations(Configuration).FromAssemblies(assemblies); 
-            services.AddControllersWithViews();
-        }
+            typeof(Program).Assembly,
+            typeof(TypeFromAssembly2).Assembly         
+        };
+        services.AddAutoBoundConfigurations(Configuration).FromAssemblies(assemblies); 
+        services.AddControllersWithViews();
+    }
 ```
 
 If you only need to add one type, you can use the For<TYPENAME>() method instead of the FromAssembly(...) method.  This will be somewhat faster, but this code only is called once during application start up, and it defeats one of the primary purposes of this library which is to avoid having to come back to the Startup.cs to set up each type of configuration class.
 
 ```csharp
-        public void ConfigureServices(IServiceCollection services)
-        {
-            services.AddAutoBoundConfigurations(Configuration)
-                    .FromAssembly(typeof(Program).Assembly) 
-                    .For<TypeFromAssembly2>(); 
-            services.AddControllersWithViews();
-        }
+    public void ConfigureServices(IServiceCollection services)
+    {
+        services.AddAutoBoundConfigurations(Configuration)
+                .FromAssembly(typeof(Program).Assembly) 
+                .For<TypeFromAssembly2>(); 
+        services.AddControllersWithViews();
+    }
 ```
 
 Unless you have a huge assembly to load from and/or you really need to keep start up time as absolutely low as possible, I would advise against using the For<T> method.
@@ -104,15 +104,15 @@ The AutoBind attribute instructs the system to bind this class to a section name
 In this case the Features section would be bound to the class and the values for each of the properties would be set to the values with a matching name in your configuration.  Additionally, this class (specifically an instance of this class) will be configured in the dependency injection system as a singleton.  All you need to do now to read/use the configuration values in your code is inject "Features" into an instance of a class that need to use them.  ex:
 
 ```csharp
-        public class HomeController : Controller
+    public class HomeController : Controller
+    {
+        private readonly Features _features;
+        public HomeController(Features features)
         {
-            private readonly Features _features;
-            public HomeController(Features features)
-            {
-                _features = features ?? throw new ArgumentNullException(nameof(features));
-            }
-            ...
+            _features = features ?? throw new ArgumentNullException(nameof(features));
         }
+        ...
+    }
 ```
 
 Now you have a reference to your settings and can use it anywhere in this controller (or what-ever class you have injected it into).
